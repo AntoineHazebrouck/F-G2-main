@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Copyright (c) 2015, 2019, Gluon and/or its affiliates.
+  All rights reserved. Use is subject to license terms.
+
+  This file is available and licensed under the following license:
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  - Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+  - Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the distribution.
+  - Neither the name of Oracle Corporation nor the names of its
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioMenuItem?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TreeView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.controlsfx.control.CheckComboBox?>
+
+<VBox minHeight="-Infinity" minWidth="-Infinity" prefWidth="900.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ihm.MainController">
+  <children>
+    <MenuBar VBox.vgrow="NEVER">
+      <menus>
+        <Menu mnemonicParsing="false" text="Fichier">
+          <items>
+            <MenuItem mnemonicParsing="false" text="Ouvrir..." />
+            <MenuItem mnemonicParsing="false" text="Enregistrer" />
+            <MenuItem mnemonicParsing="false" text="Enregistrer sous..." />
+            <MenuItem mnemonicParsing="false" text="Quitter" />
+          </items>
+        </Menu>
+        <Menu mnemonicParsing="false" text="Parametres">
+               <items>
+                  <MenuItem mnemonicParsing="false" onAction="#goToSettings" text="Parametres d'affectation auto." />
+                  <Menu mnemonicParsing="false" text="Selection de la ressource">
+                    <items>
+                        <RadioMenuItem mnemonicParsing="false" onAction="#useAlgo" text="Algo" />
+                        <RadioMenuItem mnemonicParsing="false" onAction="#useBdd" text="BDD" />
+                        <RadioMenuItem mnemonicParsing="false" onAction="#useNum" text="Num" />
+                        <RadioMenuItem mnemonicParsing="false" onAction="#useGraph" text="Graph" />
+                        <RadioMenuItem mnemonicParsing="false" onAction="#useGpo" text="Gpo" />
+                    </items>
+                  </Menu>
+               </items>
+        </Menu>
+        <Menu mnemonicParsing="false" text="Help">
+          <items>
+            <MenuItem mnemonicParsing="false" text="About MyHelloApp" />
+          </items>
+        </Menu>
+      </menus>
+    </MenuBar>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <Label fx:id="currentRessourceLabel" alignment="CENTER" prefHeight="54.0" prefWidth="454.0" text="Sélectionnez une ressource...">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+      <Separator prefWidth="200.0" />
+      <HBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="370.0">
+         <children>
+            <VBox prefWidth="200.0">
+               <children>
+                  <CheckComboBox fx:id="tutorsCriteria" title="Selectionnez des criteres" />
+                  <TreeView fx:id="tutors" prefWidth="200.0" />
+               </children>
+            </VBox>
+            <VBox prefWidth="200.0">
+               <children>
+                  <CheckComboBox fx:id="tutoredsCriteria" title="Selectionnez des criteres" />
+                  <ListView fx:id="tutoreds" prefWidth="200.0" />
+               </children>
+            </VBox>
+            <Separator orientation="VERTICAL" prefHeight="200.0" />
+            <VBox alignment="TOP_CENTER" HBox.hgrow="ALWAYS">
+               <children>
+                  <VBox fx:id="currentTutoredBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Label fx:id="currentTutoredLabel" text="Sélectionnez un tutoré ..." wrapText="true">
+                           <font>
+                              <Font size="36.0" />
+                           </font>
+                        </Label>
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Label text="Moyenne: " />
+                              <Label fx:id="tutoredAverage" text="moy" />
+                              <Label text="Absences: ">
+                                 <HBox.margin>
+                                    <Insets left="30.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <Label fx:id="tutoredAbsences" text="abs" />
+                           </children>
+                        </HBox>
+                        <Button fx:id="unasignButton" mnemonicParsing="false" onAction="#unasignStudent" text="Desaffecter">
+                           <VBox.margin>
+                              <Insets bottom="10.0" top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                     </children>
+                  </VBox>
+                  <Separator prefWidth="200.0" />
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <ImageView fx:id="arrowsImage" fitHeight="50.0" fitWidth="60.0" rotate="90.0">
+                           <image>
+                              <Image url="@arrows.png" />
+                           </image>
+                           <HBox.margin>
+                              <Insets bottom="10.0" top="10.0" />
+                           </HBox.margin>
+                        </ImageView>
+                        <Label text="Score: " />
+                        <Label fx:id="score" text="scr" />
+                     </children>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <VBox fx:id="currentTutorBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Label fx:id="currentTutorLabel" text="Sélectionnez un tuteur ..." wrapText="true">
+                           <font>
+                              <Font size="36.0" />
+                           </font>
+                        </Label>
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Label text="Moyenne: " />
+                              <Label fx:id="tutorAverage" text="moy" />
+                              <Label text="Absences: ">
+                                 <HBox.margin>
+                                    <Insets left="30.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <Label fx:id="tutorAbsences" text="abs" />
+                              <Label text="Annee: ">
+                                 <HBox.margin>
+                                    <Insets left="30.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <Label fx:id="tutorYear" text="annee" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <Separator prefWidth="200.0" VBox.vgrow="ALWAYS" />
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#refresh" text="Refresh" />
+                        <Button mnemonicParsing="false" onAction="#autoAsign" text="Affectation auto." />
+                        <Button mnemonicParsing="false" onAction="#autoUnasign" text="Desaffecter tous les etudiants" />
+                     </children>
+                  </HBox>
+               </children></VBox>
+         </children>
+      </HBox>
+  </children>
+</VBox>

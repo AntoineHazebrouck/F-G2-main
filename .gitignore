@@ -1,0 +1,15 @@
+/bin/
+*.class
+.metadata/
+.classpath
+.project
+.vscode
+**.json
+.eclipse-pmd
+.classpath
+test-lib
+*_old*
+!etudiants.json
+
+GraphTest.java
+sujet.pdf
